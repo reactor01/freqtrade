@@ -1,0 +1,66 @@
+2026-04-30 14:50:48,430 - freqtrade - INFO - freqtrade 2026.3
+2026-04-30 14:50:48,754 - numexpr.utils - INFO - NumExpr defaulting to 8 threads.
+2026-04-30 14:50:50,573 - freqtrade.configuration.load_config - INFO - Using config: user_data/config_backtesting.json ...
+2026-04-30 14:50:50,576 - freqtrade.loggers - INFO - Enabling colorized output.
+2026-04-30 14:50:50,577 - freqtrade.loggers - INFO - Logfile configured
+2026-04-30 14:50:50,577 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-04-30 14:50:50,578 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 3 ...
+2026-04-30 14:50:50,578 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20260101- ...
+2026-04-30 14:50:50,594 - freqtrade.configuration.configuration - INFO - Using user-data directory: /freqtrade/user_data ...
+2026-04-30 14:50:50,595 - freqtrade.configuration.configuration - INFO - Using data directory: /freqtrade/user_data/data/binance ...
+2026-04-30 14:50:50,595 - freqtrade.configuration.configuration - INFO - Parameter --cache=day detected ...
+2026-04-30 14:50:50,595 - freqtrade.configuration.configuration - INFO - Filter trades by timerange: 20260101-
+2026-04-30 14:50:50,596 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-04-30 14:50:50,607 - freqtrade.exchange.check_exchange - INFO - Exchange "binance" is officially supported by the Freqtrade development team.
+2026-04-30 14:50:50,608 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-04-30 14:50:50,609 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-04-30 14:50:50,614 - freqtrade.commands.optimize_commands - INFO - Starting freqtrade in Backtesting mode
+2026-04-30 14:50:50,615 - freqtrade.exchange.exchange - INFO - Instance is running with dry_run enabled
+2026-04-30 14:50:50,616 - freqtrade.exchange.exchange - INFO - Using CCXT 4.5.44
+2026-04-30 14:50:50,639 - freqtrade.exchange.exchange - INFO - Using Exchange "Binance"
+2026-04-30 14:50:52,802 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange 'Binance'...
+2026-04-30 14:50:52,821 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy Scalp from '/freqtrade/user_data/strategies/Scalp.py'...
+2026-04-30 14:50:52,822 - freqtrade.strategy.hyper - INFO - Found no parameter file.
+2026-04-30 14:50:52,824 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2026-04-30 14:50:52,825 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 10.
+2026-04-30 14:50:52,826 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-04-30 14:50:52,827 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 3.
+2026-04-30 14:50:52,828 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 0.01}
+2026-04-30 14:50:52,828 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 1m
+2026-04-30 14:50:52,828 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.04
+2026-04-30 14:50:52,829 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-04-30 14:50:52,829 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.0
+2026-04-30 14:50:52,830 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-04-30 14:50:52,830 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: False
+2026-04-30 14:50:52,831 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-04-30 14:50:52,831 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'limit', 'exit': 'limit', 'stoploss': 'limit', 'stoploss_on_exchange': False, 
+'stoploss_on_exchange_interval': 60}
+2026-04-30 14:50:52,831 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-04-30 14:50:52,832 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2026-04-30 14:50:52,832 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 10
+2026-04-30 14:50:52,833 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 0
+2026-04-30 14:50:52,833 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-04-30 14:50:52,834 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2026-04-30 14:50:52,834 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: False
+2026-04-30 14:50:52,834 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: False
+2026-04-30 14:50:52,835 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-04-30 14:50:52,835 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-04-30 14:50:52,835 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-04-30 14:50:52,836 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False
+2026-04-30 14:50:52,836 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
+2026-04-30 14:50:52,836 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 3
+2026-04-30 14:50:52,837 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-04-30 14:50:52,844 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/freqtrade/freqtrade/plugins/pairlist/StaticPairList.py'...
+2026-04-30 14:50:52,889 - freqtrade.optimize.backtesting - INFO - Using fee 0.1000% - worst case fee from exchange (lowest tier).
+2026-04-30 14:50:52,905 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for BTC/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:50:52,907 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for ETH/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:50:52,909 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for BNB/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:50:52,910 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for SOL/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:50:52,912 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for XRP/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:50:52,914 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for ADA/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:50:52,915 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for DOGE/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:50:52,917 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for AVAX/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:50:52,918 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for LINK/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:50:52,919 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for DOT/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:50:52,919 - freqtrade - ERROR - No data found. Terminating.

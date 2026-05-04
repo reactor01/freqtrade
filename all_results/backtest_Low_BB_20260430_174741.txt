@@ -1,0 +1,66 @@
+2026-04-30 14:47:42,095 - freqtrade - INFO - freqtrade 2026.3
+2026-04-30 14:47:42,451 - numexpr.utils - INFO - NumExpr defaulting to 8 threads.
+2026-04-30 14:47:44,115 - freqtrade.configuration.load_config - INFO - Using config: user_data/config_backtesting.json ...
+2026-04-30 14:47:44,121 - freqtrade.loggers - INFO - Enabling colorized output.
+2026-04-30 14:47:44,121 - freqtrade.loggers - INFO - Logfile configured
+2026-04-30 14:47:44,122 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-04-30 14:47:44,123 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 3 ...
+2026-04-30 14:47:44,123 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20260101- ...
+2026-04-30 14:47:44,137 - freqtrade.configuration.configuration - INFO - Using user-data directory: /freqtrade/user_data ...
+2026-04-30 14:47:44,137 - freqtrade.configuration.configuration - INFO - Using data directory: /freqtrade/user_data/data/binance ...
+2026-04-30 14:47:44,138 - freqtrade.configuration.configuration - INFO - Parameter --cache=day detected ...
+2026-04-30 14:47:44,139 - freqtrade.configuration.configuration - INFO - Filter trades by timerange: 20260101-
+2026-04-30 14:47:44,140 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-04-30 14:47:44,151 - freqtrade.exchange.check_exchange - INFO - Exchange "binance" is officially supported by the Freqtrade development team.
+2026-04-30 14:47:44,152 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-04-30 14:47:44,153 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-04-30 14:47:44,158 - freqtrade.commands.optimize_commands - INFO - Starting freqtrade in Backtesting mode
+2026-04-30 14:47:44,159 - freqtrade.exchange.exchange - INFO - Instance is running with dry_run enabled
+2026-04-30 14:47:44,160 - freqtrade.exchange.exchange - INFO - Using CCXT 4.5.44
+2026-04-30 14:47:44,183 - freqtrade.exchange.exchange - INFO - Using Exchange "Binance"
+2026-04-30 14:47:45,810 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange 'Binance'...
+2026-04-30 14:47:45,834 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy Low_BB from '/freqtrade/user_data/strategies/Low_BB.py'...
+2026-04-30 14:47:45,835 - freqtrade.strategy.hyper - INFO - Found no parameter file.
+2026-04-30 14:47:45,835 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2026-04-30 14:47:45,836 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 10.
+2026-04-30 14:47:45,836 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-04-30 14:47:45,837 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 3.
+2026-04-30 14:47:45,838 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 0.9, '1': 0.05, '10': 0.04, '15': 0.5}
+2026-04-30 14:47:45,839 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 1m
+2026-04-30 14:47:45,839 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.015
+2026-04-30 14:47:45,840 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-04-30 14:47:45,841 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.0
+2026-04-30 14:47:45,841 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-04-30 14:47:45,842 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: False
+2026-04-30 14:47:45,842 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-04-30 14:47:45,843 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'limit', 'exit': 'limit', 'stoploss': 'limit', 'stoploss_on_exchange': False, 
+'stoploss_on_exchange_interval': 60}
+2026-04-30 14:47:45,843 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-04-30 14:47:45,843 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2026-04-30 14:47:45,844 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 10
+2026-04-30 14:47:45,844 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 0
+2026-04-30 14:47:45,845 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-04-30 14:47:45,845 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2026-04-30 14:47:45,846 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: False
+2026-04-30 14:47:45,846 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: False
+2026-04-30 14:47:45,847 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-04-30 14:47:45,847 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-04-30 14:47:45,848 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-04-30 14:47:45,848 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False
+2026-04-30 14:47:45,848 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
+2026-04-30 14:47:45,849 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 3
+2026-04-30 14:47:45,849 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-04-30 14:47:45,855 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/freqtrade/freqtrade/plugins/pairlist/StaticPairList.py'...
+2026-04-30 14:47:45,909 - freqtrade.optimize.backtesting - INFO - Using fee 0.1000% - worst case fee from exchange (lowest tier).
+2026-04-30 14:47:45,925 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for BTC/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:47:45,927 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for ETH/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:47:45,928 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for BNB/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:47:45,930 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for SOL/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:47:45,931 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for XRP/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:47:45,932 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for ADA/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:47:45,934 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for DOGE/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:47:45,936 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for AVAX/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:47:45,937 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for LINK/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:47:45,939 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for DOT/USDT, spot, 1m found. Use `freqtrade download-data` to download the data
+2026-04-30 14:47:45,940 - freqtrade - ERROR - No data found. Terminating.

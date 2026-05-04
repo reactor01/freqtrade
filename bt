@@ -1,0 +1,206 @@
+#!/bin/bash
+
+# Default values
+STRATEGY="SampleStrategy"
+TIMERANGE="20240101-"
+CONFIG="user_data/config_backtesting.json"
+RESUME_FILE=".bt_resume"
+
+# Show usage if help requested
+if [[ "$1" == "-h" ]] || [[ "$1" == "--help" ]]; then
+    echo "Usage: ./bt [STRATEGY_NAME|all] [TIMERANGE]"
+    echo ""
+    echo "Examples:"
+    echo "  ./bt                              # Runs with SampleStrategy"
+    echo "  ./bt MyStrategy                   # Runs with MyStrategy"
+    echo "  ./bt all                          # Runs ALL strategies"
+    echo "  ./bt all 20250101-                # Runs ALL strategies with custom timerange"
+    echo "  ./bt MyStrategy 20250101-         # Custom strategy and timerange"
+    echo ""
+    exit 0
+fi
+
+# Parse arguments
+if [ ! -z "$1" ]; then
+    STRATEGY="$1"
+fi
+
+if [ ! -z "$2" ]; then
+    TIMERANGE="$2"
+fi
+
+# Function to handle interruption
+cleanup() {
+    echo ""
+    echo "⚠️  Interrupted by user!"
+    echo "📝 Progress saved. Run './bt' again to continue (it will auto-resume)"
+    exit 1
+}
+
+trap cleanup SIGINT SIGTERM
+
+# Auto-resume: check if there's a saved progress file
+if [ -f "$RESUME_FILE" ] && [ "$STRATEGY" != "all" ] && [ "$STRATEGY" != "resume" ]; then
+    LAST_STRATEGY=$(cat "$RESUME_FILE")
+    echo "🔄 Auto-resume detected! Last completed: $LAST_STRATEGY"
+    echo "📝 Continuing from next strategy..."
+    STRATEGY="all"
+    SKIP_UNTIL="$LAST_STRATEGY"
+fi
+
+# Manual resume command
+if [[ "$STRATEGY" == "resume" ]]; then
+    if [ -f "$RESUME_FILE" ]; then
+        LAST_STRATEGY=$(cat "$RESUME_FILE")
+        echo "🔄 Resuming from $LAST_STRATEGY..."
+        STRATEGY="all"
+        SKIP_UNTIL="$LAST_STRATEGY"
+    else
+        echo "❌ No resume file found. Run './bt all' to start fresh."
+        exit 1
+    fi
+fi
+
+# If "all" is passed, run all strategies
+if [[ "$STRATEGY" == "all" ]]; then
+    echo "🚀 Running ALL strategies..."
+    echo "=========================================="
+    echo "💡 Press Ctrl+C to stop (will auto-resume next time)"
+    echo "❌ Failed strategies will be SKIPPED and continue"
+    echo "=========================================="
+    
+    # Get list of all strategies
+    STRATEGIES=$(docker compose exec freqtrade find /freqtrade/user_data/strategies -name "*.py" -type f | sed 's/.*\///' | sed 's/.py//' | sort)
+    
+    # Create results directory
+    mkdir -p all_results
+    
+    # Arrays for tracking
+    COMPLETED_STRATS=()
+    FAILED_STRATS=()
+    
+    # Counter for total strategies
+    COUNT=0
+    TOTAL=$(echo "$STRATEGIES" | wc -l)
+    
+    # Run each strategy
+    for strat in $STRATEGIES; do
+        COUNT=$((COUNT + 1))
+        
+        # Check if we need to skip (for resume)
+        if [ ! -z "$SKIP_UNTIL" ]; then
+            if [ "$strat" != "$SKIP_UNTIL" ]; then
+                echo "⏭️  Skipping $strat (already completed)"
+                COMPLETED_STRATS+=("$strat")
+                continue
+            else
+                echo "📍 Found resume point: $strat"
+                SKIP_UNTIL=""
+            fi
+        fi
+        
+        TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+        OUTPUT_FILE="all_results/backtest_${strat}_${TIMESTAMP}.txt"
+        
+        echo ""
+        echo "=========================================="
+        echo "[$COUNT/$TOTAL] Running: $strat"
+        echo "=========================================="
+        
+        # Save current strategy for resume
+        echo "$strat" > "$RESUME_FILE"
+        
+        # Run backtest (don't exit on failure)
+        docker compose exec freqtrade freqtrade backtesting \
+            --config "$CONFIG" \
+            --strategy "$strat" \
+            --timerange "$TIMERANGE" 2>&1 | tee "$OUTPUT_FILE"
+        
+        # Check if it completed successfully
+        if [ ${PIPESTATUS[0]} -eq 0 ]; then
+            echo "✅ Completed $strat - Saved to: $OUTPUT_FILE"
+            COMPLETED_STRATS+=("$strat")
+            # Remove resume file on success
+            rm -f "$RESUME_FILE"
+        else
+            echo "⚠️  FAILED: $strat (skipping, continuing to next strategy)"
+            FAILED_STRATS+=("$strat")
+            # Keep resume file for next run
+        fi
+        
+        # Brief pause between strategies
+        echo "⏸️  Waiting 2 seconds before next strategy..."
+        sleep 2
+    done
+    
+    echo ""
+    echo "=========================================="
+    echo "✅ ALL STRATEGIES COMPLETE!"
+    echo "=========================================="
+    
+    # Show summary
+    echo ""
+    echo "📊 SUMMARY"
+    echo "=========================================="
+    echo "✅ Completed: ${#COMPLETED_STRATS[@]} strategies"
+    if [ ${#COMPLETED_STRATS[@]} -gt 0 ]; then
+        for strat in "${COMPLETED_STRATS[@]}"; do
+            LATEST=$(ls -t all_results/backtest_${strat}_*.txt 2>/dev/null | head -1)
+            if [ -f "$LATEST" ]; then
+                PROFIT=$(grep "Tot Profit USDT" "$LATEST" | grep -v "LEFT" | tail -1 | awk '{print $4}')
+                TRADES=$(grep "TOTAL" "$LATEST" | grep -v "LEFT" | grep -v "ENTER" | tail -1 | awk '{print $2}')
+                echo "  ✓ $strat: $TRADES trades | Profit: ${PROFIT:-0} USDT"
+            fi
+        done
+    fi
+    
+    if [ ${#FAILED_STRATS[@]} -gt 0 ]; then
+        echo ""
+        echo "❌ Failed: ${#FAILED_STRATS[@]} strategies"
+        for strat in "${FAILED_STRATS[@]}"; do
+            echo "  ✗ $strat"
+        done
+        echo ""
+        echo "💡 To retry failed strategies, run: ./bt all (they will run again)"
+    fi
+    
+    echo ""
+    echo "📁 All results saved in all_results/ directory"
+    echo "=========================================="
+    
+    # Only remove resume file if no failures
+    if [ ${#FAILED_STRATS[@]} -eq 0 ]; then
+        rm -f "$RESUME_FILE"
+        echo "✅ All strategies completed successfully!"
+    else
+        echo ""
+        echo "⚠️  Some strategies failed. Next run will auto-resume from where it stopped."
+        echo "💡 Just run './bt' again to continue"
+    fi
+    exit 0
+fi
+
+# Run single strategy
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+OUTPUT_FILE="backtest_${STRATEGY}_${TIMESTAMP}.txt"
+
+echo "🚀 Running backtest..."
+echo "📊 Strategy: $STRATEGY"
+echo "📅 Timerange: $TIMERANGE"
+echo "📁 Results will be saved to: $OUTPUT_FILE"
+echo "💡 Press Ctrl+C to stop"
+echo ""
+
+docker compose exec freqtrade freqtrade backtesting \
+  --config "$CONFIG" \
+  --strategy "$STRATEGY" \
+  --timerange "$TIMERANGE" 2>&1 | tee "$OUTPUT_FILE"
+
+if [ ${PIPESTATUS[0]} -eq 0 ]; then
+    echo ""
+    echo "✅ Backtest complete!"
+    echo "📁 Results saved to: $OUTPUT_FILE"
+else
+    echo ""
+    echo "❌ Backtest failed!"
+fi
